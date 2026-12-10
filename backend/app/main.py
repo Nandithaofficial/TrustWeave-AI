@@ -1,30 +1,23 @@
 
 from fastapi import FastAPI
-from datetime import datetime, timezone
 
-# Create the FastAPI application
+from backend.app.core.config import settings
+from backend.app.api.routes.health import router as health_router
+
 app = FastAPI(
-    title="TrustWeave AI",
-    description="Hybrid, Evidence-Driven Enterprise Intelligence Platform",
-    version="0.1.0"
+    title=settings.PROJECT_NAME,
+    description=settings.DESCRIPTION,
+    version=settings.VERSION
 )
 
 
-# Root endpoint
 @app.get("/")
 def root():
     return {
-        "project": "TrustWeave AI",
+        "project": settings.PROJECT_NAME,
         "message": "Welcome to TrustWeave AI!",
         "status": "running"
     }
 
 
-# Health check endpoint
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "project": "TrustWeave AI",
-        "timestamp": datetime.now(timezone.utc).isoformat()
-    }
+app.include_router(health_router)
